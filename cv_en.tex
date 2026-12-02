@@ -33,86 +33,96 @@
 %----------------------------------------------------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[scaled=1.04]{XCharter}
+\usepackage[default,semibold,scale=1.04]{sourcesanspro}
+\usepackage[protrusion=true,expansion=true]{microtype}
 
 % Make the PDF text machine-readable (copy/paste, ATS parsers)
 \input{glyphtounicode}
 \pdfgentounicode=1
-\pdfinterwordspaceon % real space characters between words
 
 %----------------------------------------------------------------------------------------
 %	PACKAGES
 %----------------------------------------------------------------------------------------
-\usepackage[a4paper,top=1.4cm,bottom=1.4cm,left=1.7cm,right=1.7cm]{geometry}
-\usepackage[dvipsnames]{xcolor}
+\usepackage[a4paper,top=1.3cm,bottom=1.2cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{xcolor}
 \usepackage{tabularx}
 \usepackage{enumitem}
 \usepackage{titlesec}
+\usepackage{ragged2e}
 \usepackage{fontawesome5}
 \usepackage[hidelinks,unicode]{hyperref}
 
-\definecolor{accent}{rgb}{0,0.2,0.45}
+% Colours: near-black body text, grey secondary text, one navy accent
+\definecolor{body}{HTML}{222222}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{rule}{HTML}{C8CDD3}
+
 \hypersetup{
-    colorlinks=true,
-    urlcolor=accent,
-    linkcolor=accent,
     pdftitle={Cristian-Patrick Burasan - CV},
     pdfauthor={Cristian-Patrick Burasan},
     pdfsubject={Curriculum Vitae},
     pdfkeywords={Automation, Applied Informatics, Intelligent Systems, Software Developer, C, C++, Java, Python, Angular, Spring Boot, SCADA}
 }
 
-% Spacing
+% Spacing: left-aligned text, no hyphenation
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\tabcolsep}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
-% Section headings
-\titleformat{\section}{\large\scshape\bfseries\color{accent}\raggedright}{}{0em}{}[\vspace{-4pt}\color{accent}\titlerule]
-\titlespacing{\section}{0pt}{10pt}{5pt}
+% Section headings: small capitals with a thin rule
+\newcommand{\sectionstyle}[1]{\MakeUppercase{#1}}
+\titleformat{\section}{\color{accent}\normalsize\bfseries}{}{0em}{\sectionstyle}[{\color{rule}\vspace{2pt}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{9pt}{6pt}
 
 % Lists
-\setlist[itemize]{leftmargin=1.2em, label=\textbullet, nosep, topsep=2pt, itemsep=1.5pt, after=\vspace{5pt}}
+\setlist[itemize]{leftmargin=1.1em, label={\color{muted}\raisebox{0.12ex}{\scriptsize\textbullet}}, nosep, topsep=2.5pt, itemsep=1.5pt, after=\vspace{4pt}}
 
 %----------------------------------------------------------------------------------------
 %	CUSTOM COMMANDS
 %----------------------------------------------------------------------------------------
 % \cventry{Organisation}{Location}{Role / degree}{Dates}
 \newcommand{\cventry}[4]{%
-    \textbf{#1} \hfill #2 \\
-    \textit{#3} \hfill \textit{#4} \par
+    {\bfseries #1} \hfill {\small\color{muted} #2} \\[1pt]
+    {\itshape #3} \hfill {\small\color{muted} #4} \par
 }
 
 % \cvproject{Name}{Tech stack}{URL}
 \newcommand{\cvproject}[3]{%
-    \textbf{#1} \textbar\ \textit{\small #2} \hfill \href{#3}{\small\faGithub\ GitHub} \par
+    {\bfseries #1}\enspace{\small\color{muted}\textperiodcentered\enspace #2} \hfill \href{#3}{\small\color{muted}\faGithub\ GitHub} \par
 }
+
+% Contact item with an icon
+\newcommand{\contact}[2]{{\color{accent}#1}\,\,#2}
+\newcommand{\contactsep}{\hspace{1.4em}}
 
 %----------------------------------------------------------------------------------------
 %	BEGIN DOCUMENT
 %----------------------------------------------------------------------------------------
 \begin{document}
 \pagestyle{empty}
+\color{body}
+\RaggedRight
 
 %----------------------------------------------------------------------------------------
 %	HEADER
 %----------------------------------------------------------------------------------------
-\begin{center}
-    {\Huge\bfseries Cristian-Patrick Burasan} \\[6pt]
-    {\small
-    \faMapMarker*\ Bucharest, Romania \ $|$ \
-    \href{mailto:cristi.burasan@gmail.com}{\faEnvelope\ cristi.burasan@gmail.com} \ $|$ \
-    \href{tel:+40731391731}{\faMobile*\ +40 731 391 731} \\[2pt]
-    \href{https://www.linkedin.com/in/patrick-burasan-4288aa1b0}{\faLinkedin\ linkedin.com/in/patrick-burasan-4288aa1b0} \ $|$ \
-    \href{https://github.com/patrick-burasan24}{\faGithub\ github.com/patrick-burasan24}
-    }
-\end{center}
+{\fontsize{25pt}{28pt}\selectfont\bfseries\color{accent} Cristian-Patrick Burasan} \\[7pt]
+{\small\color{muted}
+\contact{\faMapMarker*}{Bucharest, Romania}\contactsep
+\contact{\faEnvelope}{\href{mailto:cristi.burasan@gmail.com}{cristi.burasan@gmail.com}}\contactsep
+\contact{\faPhone}{\href{tel:+40731391731}{+40 731 391 731}}\\[3pt]
+\contact{\faLinkedin}{\href{https://www.linkedin.com/in/patrick-burasan-4288aa1b0}{linkedin.com/in/patrick-burasan-4288aa1b0}}\contactsep
+\contact{\faGithub}{\href{https://github.com/patrick-burasan24}{github.com/patrick-burasan24}}
+\par}
 
 %----------------------------------------------------------------------------------------
 %	SUMMARY
 %----------------------------------------------------------------------------------------
 \section{Summary}
-Second-year student in \textbf{Automation, Applied Informatics and Intelligent Systems (AIASI)} at the Faculty of Automatic Control and Computers, POLITEHNICA Bucharest (GPA 9.52/10). Over a year of full-stack internship experience (Angular, Spring Boot, Oracle SQL) and an award-winning hardware--software safety monitoring system built with Python and SCADA. Interested in automation, intelligent systems and applied software engineering; looking for internships in software development or industrial automation.
+Second-year student in Automation, Applied Informatics and Intelligent Systems (AIASI) at the Faculty of Automatic Control and Computers, POLITEHNICA Bucharest (GPA 9.52/10). Over a year of full-stack internship experience (Angular, Spring Boot, Oracle SQL) and an award-winning hardware--software safety monitoring system built with Python and SCADA. Interested in automation, intelligent systems and applied software engineering; looking for internships in software development or industrial automation.
 
 %----------------------------------------------------------------------------------------
 %	EDUCATION
@@ -122,7 +132,7 @@ Second-year student in \textbf{Automation, Applied Informatics and Intelligent S
         {B.Eng.\ in Automation, Applied Informatics and Intelligent Systems (AIASI)}{Oct 2025 -- Jul 2029 (expected)}
 \begin{itemize}
     % GPA = official year average from the transcript; update it after every exam session.
-    \item Faculty of Automatic Control and Computers; 2nd-year student; GPA \textbf{9.52/10} (1st year).
+    \item Faculty of Automatic Control and Computers; 2nd-year student; GPA 9.52/10 (1st year).
     \item Relevant coursework: Computer Programming and Programming Languages (C), Algorithm Design, Introduction to Operating Systems, Mathematical Analysis, Linear Algebra and Differential Equations.
 \end{itemize}
 
@@ -136,9 +146,9 @@ Second-year student in \textbf{Automation, Applied Informatics and Intelligent S
 \cventry{Nergismed}{Bucharest, Romania}
         {Full-Stack Developer Intern}{Jun 2024 -- Aug 2025}
 \begin{itemize}
-    \item Developed the web platform behind the company's online storefront, its main sales channel, with an \textbf{Angular} frontend and a \textbf{Java Spring Boot} backend.
-    \item Designed and maintained a centralized \textbf{Oracle SQL} database for the product catalogue, used as the single data source for the application's endpoints and built to scale with the catalogue.
-    \item Automated repetitive internal workflows with \textbf{Python} scripts, reducing manual work for the team.
+    \item Developed the web platform behind the company's online storefront, its main sales channel, with an Angular frontend and a Java Spring Boot backend.
+    \item Designed and maintained a centralized Oracle SQL database for the product catalogue, used as the single data source for the application's endpoints and built to scale with the catalogue.
+    \item Automated repetitive internal workflows with Python scripts, reducing manual work for the team.
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
@@ -150,7 +160,7 @@ Second-year student in \textbf{Automation, Applied Informatics and Intelligent S
     \item Built a hardware--software system for real-time oxygen monitoring in critical hospital areas (ICUs, operating rooms).
     \item Assembled the setup: SinteSY oxygen sensor, Siemens power supply and an RS-485-to-Ethernet converter streaming readings to the monitoring software.
     \item Implemented the safety logic that detects hazardous oxygen levels (above 25\%), a fire risk for patients, and triggers automatic alerts, reports and trend graphs.
-    \item Presented at two Student Scientific Communications Sessions (SCSS 2026), winning \textbf{2nd place} in the Automatic Control section and \textbf{3rd place} at the Faculty of Chemical Engineering and Biotechnologies.
+    \item Presented at two Student Scientific Communications Sessions (SCSS 2026), winning 2nd place in the Automatic Control section and 3rd place at the Faculty of Chemical Engineering and Biotechnologies.
 \end{itemize}
 
 \cvproject{University Centralizer Website}{Angular, Spring Framework, Bootstrap}{https://github.com/patrick-cristian/backend-microservice}
@@ -169,13 +179,14 @@ Second-year student in \textbf{Automation, Applied Informatics and Intelligent S
 %	SKILLS
 %----------------------------------------------------------------------------------------
 \section{Skills}
-\begin{tabularx}{\linewidth}{@{}l@{\hspace{1em}}X@{}}
-\textbf{Programming} & C, C++, Java, Python, SQL, TypeScript/JavaScript \\[1pt]
-\textbf{Frameworks} & Angular, Spring Boot, Bootstrap \\[1pt]
-\textbf{Databases \& Tools} & Oracle SQL, Git \\[1pt]
-\textbf{Industrial \& Hardware} & SCADA, RS-485 serial communication, sensor integration \\[1pt]
-\textbf{Concepts} & OOP, Agile (Scrum), database design, GUI development, process automation \\[1pt]
-\textbf{Languages} & Romanian (native), English (C1), Spanish (B1), French (A2) \\
-\end{tabularx}
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.3cm}X@{}}
+Programming & C, C++, Java, Python, SQL, TypeScript/JavaScript \\
+Frameworks & Angular, Spring Boot, Bootstrap \\
+Databases \& Tools & Oracle SQL, Git \\
+Industrial \& Hardware & SCADA, RS-485 serial communication, sensor integration \\
+Concepts & OOP, Agile (Scrum), database design, GUI development, process automation \\
+Languages & Romanian (native), English (C1), Spanish (B1), French (A2) \\
+\end{tabularx}}
 
 \end{document}
