@@ -1,0 +1,255 @@
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+%	The MIT License (MIT)
+%
+%	Copyright (c) 2021 Jitin Nair
+%
+%	Permission is hereby granted, free of charge, to any person obtaining a copy
+%	of this software and associated documentation files (the "Software"), to deal
+%	in the Software without restriction, including without limitation the rights
+%	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+%	copies of the Software, and to permit persons to whom the Software is
+%	furnished to do so, subject to the following conditions:
+%	
+%	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+%	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+%	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+%	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+%	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+%	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+%	THE SOFTWARE.
+%	
+%
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+
+%----------------------------------------------------------------------------------------
+%	DOCUMENT DEFINITION
+%----------------------------------------------------------------------------------------
+
+% article class because we want to fully customize the page and not use a cv template
+\documentclass[a4paper,12pt]{article}
+
+%----------------------------------------------------------------------------------------
+%	FONT
+%----------------------------------------------------------------------------------------
+
+% % fontspec allows you to use TTF/OTF fonts directly
+% \usepackage{fontspec}
+% \defaultfontfeatures{Ligatures=TeX}
+
+% % modified for ShareLaTeX use
+% \setmainfont[
+% SmallCapsFont = Fontin-SmallCaps.otf,
+% BoldFont = Fontin-Bold.otf,
+% ItalicFont = Fontin-Italic.otf
+% ]
+% {Fontin.otf}
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES
+%----------------------------------------------------------------------------------------
+\usepackage{url}
+\usepackage{parskip} 	
+
+%other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[scale=0.9]{geometry}
+
+%tabularx environment
+\usepackage{tabularx}
+
+%for lists within experience section
+\usepackage{enumitem}
+
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+%custom \section
+\usepackage{titlesec}				
+\usepackage{multicol}
+\usepackage{multirow}
+
+%CV Sections inspired by: 
+%http://stefano.italians.nl/archives/26
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{10pt}{10pt}
+
+%for publications
+\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
+
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+\addbibresource{citations.bib}
+\setlength\bibitemsep{1em}
+
+%for social icons
+\usepackage{fontawesome5}
+
+%debug page outer frames
+%\usepackage{showframe}
+
+
+% job listing environments
+\newenvironment{jobshort}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    }
+    {
+    }
+
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}    
+    }
+
+
+
+%----------------------------------------------------------------------------------------
+%	BEGIN DOCUMENT
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+% non-numbered pages
+\pagestyle{empty} 
+
+%----------------------------------------------------------------------------------------
+%	TITLE
+%----------------------------------------------------------------------------------------
+
+% \begin{tabularx}{\linewidth}{ @{}X X@{} }
+% \huge{Your Name}\vspace{2pt} & \hfill \emoji{incoming-envelope} email@email.com \\
+% \raisebox{-0.05\height}\faGithub\ username \ | \
+% \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
+% \end{tabularx}
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{Burasan Cristian-Patrick} \\[7.5pt]
+\href{https://github.com/patrick-burasan24}{\raisebox{-0.05\height}\faGithub\ patrick-burasan24} \ $|$ \ 
+\href{https://www.linkedin.com/in/patrick-burasan-4288aa1b0}{\raisebox{-0.05\height}\faLinkedin\ Patrick Burasan} \ $|$ \ 
+\href{mailto:cristi.burasan@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ cristi.burasan@gmail.com} \ $|$ \ 
+\href{tel:+40731391731}{\raisebox{-0.05\height}\faMobile \ +40.731391731} \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+% EXPERIENCE SECTIONS
+%----------------------------------------------------------------------------------------
+
+%Interests/ Keywords/ Summary
+\section{Summary}
+Highly motivated Software Developer and Computer Science undergraduate (9.77/10 GPA) with practical experience in \textbf{full-stack web development} and \textbf{systems engineering}. Demonstrated ability to deliver \textbf{impactful solutions}, from \textbf{automating} enterprise workflows using \textbf{Python} to developing critical safety monitoring systems. Adept at applying \textbf{Object-Oriented Programming} principles and \textbf{Agile} methodologies to build scalable, user-centric applications.
+
+%Experience
+\section{Work Experience}
+
+\begin{joblong}{Nergismed LTD. - Full-Stack Intern}{Jun 2024 - Aug 2025}
+\item Automated work-related tasks using \textbf{Python scripts}, improving \textbf{productivity} and increasing \textbf{work-output} in the process.
+\item Created and maintained a \textbf{centralized database} leveraging \textbf{Oracle SQL} for organizing the product catalogue which helped connect a series of endpoints and also allowing \textbf{scalability}.
+\item Designed a \textbf{modern website} featuring a well-integrated frontend (\textbf{Angular}) and backend (\textbf{Java Springboot}) to manage the store front responsible for the main activity of the enterprise.
+\end{joblong}
+
+%Projects
+\section{Projects}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Oxygen Leakage Detection and Management System} & \hfill \href{https://github.com/patrick-burasan24/oxygen-monitoring}{Link to Git} \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}
+    \item Designed and developed a hardware--software system for real-time monitoring and management of oxygen concentration in critical hospital environments (ICUs, operating rooms).
+    \item Assembled the physical setup: a \textbf{SinteSY oxygen sensor} powered by a \textbf{Siemens power supply}, streaming readings through an \textbf{RS-485--to--Ethernet converter} to the monitoring software.
+    \item Built the safety logic in \textbf{Python} and \textbf{SCADA} to detect hazardous oxygen leaks (concentrations $>$ 25\%), preventing fire risks and protecting patients, with automatic \textbf{alerts}, \textbf{reports} and \textbf{graphs}.
+    \item Presented the project at \textbf{SCSS 2026}.
+\end{itemize}
+}  \\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{University Centralizer Website} & \hfill \href{https://github.com/patrick-cristian/backend-microservice}{Link to Git} \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}
+    \item Developed a standalone web portal to centralize university information for high school graduates, utilizing \textbf{Angular}, \textbf{Spring Framework}, and \textbf{Bootstrap}.
+    \item Collaborated within a team environment using \textbf{Agile methodologies} and Git version control, ensuring efficient project delivery and applying modern software development life cycle (SDLC) practices.
+\end{itemize}
+}  \\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Didactic Application for Teaching Graph Theory} & \hfill \href{https://github.com/patrick-cristian/dgraph}{Link to Git} \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}
+    \item Created an interactive C++ desktop application with a Graphical User Interface (GUI) to teach and evaluate undirected graph concepts for high school students.
+    \item Applied advanced \textbf{Object-Oriented Programming (OOP)} principles and modern C++ practices, including the architectural design of custom, reusable code libraries.
+\end{itemize}
+}  \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}l X@{}}	
+2025 - present & Bachelor's Degree at \textbf{UNSTPB} \hfill \normalsize (GPA: 9.77/10) \\
+
+2021 - 2025 & Highschool at \textbf{``Gheorghe Lazăr'' National College} \hfill (GPA: 9.97/10) \\ 
+
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	PUBLICATIONS
+%----------------------------------------------------------------------------------------
+% \section{Publications}
+% \begin{refsection}[citations.bib]
+% \nocite{*}
+% \printbibliography[heading=none]
+% \end{refsection}
+
+%----------------------------------------------------------------------------------------
+%	SKILLS
+%----------------------------------------------------------------------------------------
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{Programming Languages} & C++, Python, Java, SQL, JavaScript/TypeScript \\
+\textbf{Frameworks \& Libraries} & Angular, Spring Boot, Spring Framework, Bootstrap \\
+\textbf{Databases} & Oracle SQL \\
+\textbf{Tools \& Version Control} & Git \\
+\textbf{Hardware \& Industrial} & SCADA, RS-485 serial communication, sensor integration \\
+\textbf{Methodologies \& Concepts} & Object-Oriented Programming (OOP), Agile (Scrum), SDLC, Process Automation, Database Design, GUI Development \\
+\end{tabularx}
+
+\textbf{Foreign Languages}
+\vspace{0.5em}
+\begin{itemize}
+    \setlength{\itemsep}{6pt} % Adds a bit of breathing room between languages
+    
+    \item \textbf{English} \hfill \textbf{Advanced (C1)} \\
+    \textit{\small Highly proficient in listening, reading, speaking, and writing.}
+    
+    \item \textbf{Spanish} \hfill \textbf{Intermediate (B1)} \\
+    \textit{\small Capable of standard professional and casual communication.}
+    
+    \item \textbf{French} \hfill \textbf{Elementary (A2)} \\
+    \textit{\small Basic proficiency for simple, routine tasks and interactions.}
+\end{itemize}
+\vspace{0.5em}
+
+\vfill
+\begin{center}\footnotesize Last updated: \today\end{center}
+
+\end{document}
