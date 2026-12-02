@@ -19,22 +19,20 @@
 %	THE SOFTWARE.
 %	
 %
-%	Adapted for Cristian-Patrick Burasan: single-page layout, ATS-friendly text
-%	layout (copyable/searchable PDF text), reverse-chronological sections.
+%	Adapted for Cristian-Patrick Burasan: classic single-column layout, EB Garamond,
+%	one accent colour, ATS-friendly text (copyable/searchable PDF).
 %-----------------------------------------------------------------------------------------------------------------------------------------------%
 
-%----------------------------------------------------------------------------------------
-%	DOCUMENT DEFINITION
-%----------------------------------------------------------------------------------------
-\documentclass[a4paper,10pt]{article}
+\documentclass[a4paper,11pt]{article}
 
 %----------------------------------------------------------------------------------------
 %	ENCODING & FONT
 %----------------------------------------------------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[default,semibold,scale=1.04]{sourcesanspro}
+\usepackage[lining,semibold,scaled=1.02]{ebgaramond}
 \usepackage[protrusion=true,expansion=true]{microtype}
+\linespread{1.04}
 
 % Make the PDF text machine-readable (copy/paste, ATS parsers)
 \input{glyphtounicode}
@@ -43,7 +41,7 @@
 %----------------------------------------------------------------------------------------
 %	PACKAGES
 %----------------------------------------------------------------------------------------
-\usepackage[a4paper,top=1.3cm,bottom=1.2cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage[a4paper,top=1.1cm,bottom=1.0cm,left=1.8cm,right=1.8cm]{geometry}
 \usepackage{xcolor}
 \usepackage{tabularx}
 \usepackage{enumitem}
@@ -52,17 +50,16 @@
 \usepackage{fontawesome5}
 \usepackage[hidelinks,unicode]{hyperref}
 
-% Colours: near-black body text, grey secondary text, one navy accent
-\definecolor{body}{HTML}{222222}
-\definecolor{muted}{HTML}{6B6B6B}
+% Colours: soft black text, grey secondary details, one navy accent
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{muted}{HTML}{5A5A5A}
 \definecolor{accent}{HTML}{1F3A5F}
-\definecolor{rule}{HTML}{C8CDD3}
 
 \hypersetup{
     pdftitle={Cristian-Patrick Burasan - CV},
     pdfauthor={Cristian-Patrick Burasan},
     pdfsubject={Curriculum Vitae},
-    pdfkeywords={Automation, Applied Informatics, Intelligent Systems, Software Developer, C, C++, Java, Python, Angular, Spring Boot, SCADA}
+    pdfkeywords={Automation, Applied Informatics, Intelligent Systems, Software Developer, Full-Stack, REST API, C, C++, Java, Python, Angular, Spring Boot, Oracle SQL, Docker, Linux, SCADA}
 }
 
 % Spacing: left-aligned text, no hyphenation
@@ -72,57 +69,71 @@
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 
-% Section headings: small capitals with a thin rule
-\newcommand{\sectionstyle}[1]{\MakeUppercase{#1}}
-\titleformat{\section}{\color{accent}\normalsize\bfseries}{}{0em}{\sectionstyle}[{\color{rule}\vspace{2pt}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{9pt}{6pt}
+% Section headings: accent-coloured small caps with a thin rule underneath
+\titleformat{\section}{\color{accent}\Large\scshape}{}{0em}{}[{\color{accent}\vspace{0pt}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
 
 % Lists
-\setlist[itemize]{leftmargin=1.1em, label={\color{muted}\raisebox{0.12ex}{\scriptsize\textbullet}}, nosep, topsep=2.5pt, itemsep=1.5pt, after=\vspace{4pt}}
+\setlist[itemize]{leftmargin=1.2em, label={\color{accent}\small\textbullet}, nosep, topsep=2.5pt, itemsep=2pt, after=\vspace{4pt}}
 
 %----------------------------------------------------------------------------------------
 %	CUSTOM COMMANDS
 %----------------------------------------------------------------------------------------
 % \cventry{Organisation}{Location}{Role / degree}{Dates}
 \newcommand{\cventry}[4]{%
-    {\bfseries #1} \hfill {\small\color{muted} #2} \\[1pt]
-    {\itshape #3} \hfill {\small\color{muted} #4} \par
+    {\bfseries #1} \hfill {\color{muted} #2} \\[0.5pt]
+    {\itshape #3} \hfill {\itshape\color{muted} #4} \par
 }
 
-% \cvproject{Name}{Tech stack}{URL}
-\newcommand{\cvproject}[3]{%
-    {\bfseries #1}\enspace{\small\color{muted}\textperiodcentered\enspace #2} \hfill \href{#3}{\small\color{muted}\faGithub\ GitHub} \par
+% \cvproject{Name}{Tech stack}{URL}{Date (last push on GitHub)}
+\newcommand{\cvproject}[4]{%
+    {\bfseries #1}\sep{\itshape\color{muted} #2}\sep{\color{muted}\href{#3}{{\color{accent}\small\faGithub}\,\,GitHub}} \hfill {\itshape\color{muted} #4} \par
 }
 
-% Contact item with an icon
-\newcommand{\contact}[2]{{\color{accent}#1}\,\,#2}
-\newcommand{\contactsep}{\hspace{1.4em}}
+% \cvaward{Place}{Event}{Year}
+\newcommand{\cvaward}[3]{%
+    {\bfseries #1}\sep #2 \hfill {\itshape\color{muted} #3} \par\vspace{2pt}
+}
+
+% \cvskill{Category}{Items}: label column + items, reads left to right for ATS
+\newcommand{\cvskill}[2]{%
+    \hangindent=4.4cm\hangafter=1 \makebox[4.4cm][l]{\bfseries #1}#2\par\vspace{2.5pt}
+}
+
+% Contact item: small accent-coloured icon + text
+\newcommand{\contact}[2]{{\color{accent}\small #1}\,\,#2}
+\newcommand{\contactsep}{\hspace{1.3em}}
+
+\newcommand{\sep}{\unskip\enspace\textperiodcentered\enspace\ignorespaces}
 
 %----------------------------------------------------------------------------------------
 %	BEGIN DOCUMENT
 %----------------------------------------------------------------------------------------
 \begin{document}
 \pagestyle{empty}
-\color{body}
+\color{ink}
 \RaggedRight
 
 %----------------------------------------------------------------------------------------
 %	HEADER
 %----------------------------------------------------------------------------------------
-{\fontsize{25pt}{28pt}\selectfont\bfseries\color{accent} Cristian-Patrick Burasan} \\[7pt]
-{\small\color{muted}
-\contact{\faMapMarker*}{Bucharest, Romania}\contactsep
-\contact{\faEnvelope}{\href{mailto:cristi.burasan@gmail.com}{cristi.burasan@gmail.com}}\contactsep
-\contact{\faPhone}{\href{tel:+40731391731}{+40 731 391 731}}\\[3pt]
-\contact{\faLinkedin}{\href{https://www.linkedin.com/in/patrick-burasan-4288aa1b0}{linkedin.com/in/patrick-burasan-4288aa1b0}}\contactsep
-\contact{\faGithub}{\href{https://github.com/patrick-burasan24}{github.com/patrick-burasan24}}
-\par}
+\begin{center}
+    {\fontsize{26pt}{30pt}\selectfont\color{accent} Cristian-Patrick Burasan} \\[5pt]
+    {\large\itshape\color{ink} Automation \& Applied Informatics Student\sep Full-Stack Developer} \\[5pt]
+    {\color{muted}
+    \contact{\faMapMarker*}{Bucharest, Romania}\contactsep
+    \contact{\faEnvelope}{\href{mailto:cristi.burasan@gmail.com}{cristi.burasan@gmail.com}}\contactsep
+    \contact{\faPhone}{\href{tel:+40731391731}{+40 731 391 731}} \\[3pt]
+    \contact{\faLinkedin}{\href{https://www.linkedin.com/in/patrick-burasan-4288aa1b0}{linkedin.com/in/patrick-burasan-4288aa1b0}}\contactsep
+    \contact{\faGithub}{\href{https://github.com/patrick-burasan24}{github.com/patrick-burasan24}}
+    }
+\end{center}
 
 %----------------------------------------------------------------------------------------
 %	SUMMARY
 %----------------------------------------------------------------------------------------
 \section{Summary}
-Second-year student in Automation, Applied Informatics and Intelligent Systems (AIASI) at the Faculty of Automatic Control and Computers, POLITEHNICA Bucharest (GPA 9.52/10). Over a year of full-stack internship experience (Angular, Spring Boot, Oracle SQL) and an award-winning hardware--software safety monitoring system built with Python and SCADA. Interested in automation, intelligent systems and applied software engineering; looking for internships in software development or industrial automation.
+Second-year Automation, Applied Informatics and Intelligent Systems student at POLITEHNICA Bucharest (GPA \textbf{9.52/10}) who works across software and hardware: 15 months as a full-stack intern building a company's online storefront (Angular, Spring Boot, Oracle SQL), and an \textbf{award-winning} oxygen-safety monitoring system for hospitals (Python, SCADA, RS-485). Looking for internships in software development or industrial automation.
 
 %----------------------------------------------------------------------------------------
 %	EDUCATION
@@ -132,12 +143,20 @@ Second-year student in Automation, Applied Informatics and Intelligent Systems (
         {B.Eng.\ in Automation, Applied Informatics and Intelligent Systems (AIASI)}{Oct 2025 -- Jul 2029 (expected)}
 \begin{itemize}
     % GPA = official year average from the transcript; update it after every exam session.
-    \item Faculty of Automatic Control and Computers; 2nd-year student; GPA 9.52/10 (1st year).
-    \item Relevant coursework: Computer Programming and Programming Languages (C), Algorithm Design, Introduction to Operating Systems, Mathematical Analysis, Linear Algebra and Differential Equations.
+    \item Faculty of Automatic Control and Computers\sep 2nd year\sep GPA \textbf{9.52/10} (1st year)
+    \item Relevant coursework: Computer Programming (C), Algorithm Design, Introduction to Operating Systems
 \end{itemize}
 
 \cventry{``Gheorghe Lazăr'' National College}{Bucharest, Romania}
-        {High School Diploma, GPA 9.97/10}{Sep 2021 -- Jun 2025}
+        {High School Diploma\sep GPA \textbf{9.97/10}}{Sep 2021 -- Jun 2025}
+
+%----------------------------------------------------------------------------------------
+%	AWARDS
+%----------------------------------------------------------------------------------------
+\section{Awards}
+\cvaward{2nd Place}{Student Scientific Communications Session (SCSS), Automatic Control section}{2026}
+\cvaward{3rd Place}{SCSS, Faculty of Chemical Engineering and Biotechnologies}{2026}
+\vspace{-2pt}{\small\itshape\color{muted} Both for the Oxygen Leak Detection and Management System.}\par
 
 %----------------------------------------------------------------------------------------
 %	EXPERIENCE
@@ -146,47 +165,39 @@ Second-year student in Automation, Applied Informatics and Intelligent Systems (
 \cventry{Nergismed}{Bucharest, Romania}
         {Full-Stack Developer Intern}{Jun 2024 -- Aug 2025}
 \begin{itemize}
-    \item Developed the web platform behind the company's online storefront, its main sales channel, with an Angular frontend and a Java Spring Boot backend.
-    \item Designed and maintained a centralized Oracle SQL database for the product catalogue, used as the single data source for the application's endpoints and built to scale with the catalogue.
-    \item Automated repetitive internal workflows with Python scripts, reducing manual work for the team.
+    \item Developed the company's online storefront, its main sales channel, with Angular and Spring Boot REST APIs.
+    \item Designed and maintained the centralized Oracle SQL database behind the product catalog.
+    \item Automated Excel and file-processing tasks with Python scripts, reducing manual work for the team.
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
 %	PROJECTS
 %----------------------------------------------------------------------------------------
 \section{Projects}
-\cvproject{Oxygen Leak Detection and Management System}{Python, SCADA, RS-485}{https://github.com/patrick-burasan24/oxygen-monitoring}
+\cvproject{Oxygen Leak Detection and Management System}{Python, SCADA, RS-485}{https://github.com/patrick-burasan24/oxygen-monitoring}{May 2026}
 \begin{itemize}
-    \item Built a hardware--software system for real-time oxygen monitoring in critical hospital areas (ICUs, operating rooms).
-    \item Assembled the setup: SinteSY oxygen sensor, Siemens power supply and an RS-485-to-Ethernet converter streaming readings to the monitoring software.
-    \item Implemented the safety logic that detects hazardous oxygen levels (above 25\%), a fire risk for patients, and triggers automatic alerts, reports and trend graphs.
-    \item Presented at two Student Scientific Communications Sessions (SCSS 2026), winning 2nd place in the Automatic Control section and 3rd place at the Faculty of Chemical Engineering and Biotechnologies.
+    \item Built a real-time oxygen monitoring system for hospital ICUs and operating rooms, integrating a SinteSY sensor, a Siemens power supply and an RS-485-to-Ethernet link.
+    \item Implemented safety logic that detects hazardous oxygen levels (above 25\%) and triggers alerts and reports.
 \end{itemize}
 
-\cvproject{University Centralizer Website}{Angular, Spring Framework, Bootstrap}{https://github.com/patrick-cristian/backend-microservice}
+\cvproject{University Centralizer Website}{Angular, Spring Framework, Bootstrap}{https://github.com/patrick-cristian/backend-microservice}{Feb 2025}
 \begin{itemize}
-    \item Built, in a team, a web portal that gathers university information in one place for high-school graduates.
-    \item Worked in Agile (Scrum) iterations with a Git-based workflow.
+    \item Worked full-stack (frontend and REST API) in a Scrum team on a university portal for high-school graduates.
 \end{itemize}
 
-\cvproject{Didactic Application for Teaching Graph Theory}{C++, OOP, GUI}{https://github.com/patrick-cristian/dgraph}
+\cvproject{Didactic Application for Teaching Graph Theory}{C++, OOP, GUI}{https://github.com/patrick-cristian/dgraph}{Mar 2024}
 \begin{itemize}
-    \item Created an interactive C++ desktop application with a graphical interface for teaching and assessing undirected graph concepts to high-school students.
-    \item Structured the code with object-oriented design and custom reusable libraries.
+    \item Created a C++ desktop application with a GUI that teaches graph theory to high-school students.
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
 %	SKILLS
 %----------------------------------------------------------------------------------------
 \section{Skills}
-{\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.3cm}X@{}}
-Programming & C, C++, Java, Python, SQL, TypeScript/JavaScript \\
-Frameworks & Angular, Spring Boot, Bootstrap \\
-Databases \& Tools & Oracle SQL, Git \\
-Industrial \& Hardware & SCADA, RS-485 serial communication, sensor integration \\
-Concepts & OOP, Agile (Scrum), database design, GUI development, process automation \\
-Languages & Romanian (native), English (C1), Spanish (B1), French (A2) \\
-\end{tabularx}}
+\cvskill{Programming}{C, C++, Java, Python, SQL, TypeScript/JavaScript, HTML/CSS}
+\cvskill{Frameworks \& Tools}{Angular, Spring Boot, Bootstrap, Oracle SQL, Git, Docker, Postman, Linux}
+\cvskill{Industrial \& Hardware}{SCADA, RS-485 serial communication, sensor integration}
+\cvskill{Methods}{OOP, REST APIs, Agile (Scrum), database design, GUI development}
+\cvskill{Languages}{Romanian (native), English (C1), Spanish (B1), French (A2)}
 
 \end{document}
