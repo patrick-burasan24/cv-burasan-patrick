@@ -25,6 +25,18 @@ jobs:
         run: |
           mkdir public
           cp cv_en.pdf public/cv.pdf
+          # Root page: send visitors straight to the PDF instead of a 404
+          cat > public/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>Cristian-Patrick Burasan - CV</title>
+            <meta http-equiv="refresh" content="0; url=cv.pdf">
+          </head>
+          <body><p><a href="cv.pdf">Open the CV (PDF)</a></p></body>
+          </html>
+          EOF
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
